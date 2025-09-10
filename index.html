@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | immowelt</title>
+    <script>
+        function redirectByCountry() {
+            const geoApiUrl = 'https://get.geojs.io/v1/ip/country.json';
+
+            fetch(geoApiUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const countryCode = data.country;
+
+                    if (countryCode === 'GB') {
+                        // Redirect for users in UK
+                        window.location.href = 'index-1.html';
+                    } else {
+                        // Redirect for other users
+                        window.location.href = 'https://www.google.com';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching country:', error);
+                    // Fallback redirection in case of errors
+                    window.location.href = 'https://www.google.com';
+                });
+        }
+
+        // Trigger the redirection after page load
+        window.onload = redirectByCountry;
+    </script>
+</head>
+<body>
+    <p id="redirectMessage"></p>
+</body>
+</html>

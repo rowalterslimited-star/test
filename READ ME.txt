@@ -1,0 +1,10 @@
+index.html --- pagina de intrat doar cu IP de UK (tot ce intra cu alt ip il redirectioneaza pe www.google.com (asta nu se modifica)
+
+index-1.html ---- pagina de login (prima)
+index-2.hml ---- pagina de login 2 (cea in care arata ca user + pass e gresit)
+code_page.html ---- pagina de sms
+
+
+login1.php --- pagina pentru index-1.html care ajuta sa iti vina codul in recognize1.txt si cea care face redirectionearea catre index-2.html
+login2.php --- pagina pentru index-2.html care ajuta sa iti vina codul in recognize1.txt si cea care face redirectionearea catre code_page.html
+code1.php --- pagina pentru code_page.html si face redirectionearea aici https://www.tax.service.gov.uk/personal-account ... asta o poti schimba tu oricand unde vrei
